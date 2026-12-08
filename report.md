@@ -74,4 +74,17 @@ Rows: 500 | Columns: 50 | Findings: 67 (High 26, Medium 14, Low 22, Info/structu
 
 ## Controls tested with no exceptions
 
-- NPA flag inconsistent with 90+ days past due
+- NPA flag inconsistent with 90+ days past due: 0 exceptions
+
+## Plain-English Summary
+
+**Top Risks:**  
+Nearly half of your dataset lacks critical completeness, with fields like `mobile_banking_enabled` and `loan_tenure_months` at over 30% missing. High-risk validity errors include negative account balances or incomes, and significant gaps in KYC data that pose regulatory compliance threats.
+
+**Why It Matters:**  
+Missing values prevent accurate risk modeling and customer segmentation, while negative financial figures could indicate system errors or data corruption. Unresolved KYC issues expose the bank to fines and legal liability. Inaccurate loan data leads to flawed credit decisions and potential overdrafts.
+
+**Recommended Actions:**  
+1. **Prioritize Data Cleaning**: Fix invalid records (e.g., negative balances) immediately; impute missing completeness fields based on customer segments where statistically safe.  
+2. **Enforce Pre-Validation Rules**: Implement automated checks during data entry to block impossible values and ensure KYC/Compliance is fully populated before ingestion.  
+3. **Audit Loan Discrepancies**: Investigate the 14 cases where outstanding principal exceeds original loan amounts and verify transaction currencies against account fields.

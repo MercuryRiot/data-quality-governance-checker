@@ -59,7 +59,7 @@ Controls and checks that passed: NPA flag matches the 90+ days-past-due rule exa
 
 ## Design decisions
 - **Structural nulls are separated from real gaps.** Columns such as `employer_name` or `savings_interest_rate_pct` are mostly empty by design. A naive completeness check flags them High; this tool detects when another column explains the emptiness and downgrades them to Info.
-- **Human review of the LLM output.** A 4B-parameter local model produced a readable summary but also misdescribed one finding (it called the currency issue a mismatch with "account types") and suggested fixing structural nulls. The summary is therefore treated as a draft for a human reviewer, not as a source of truth.
+- **Human review of the LLM output.** The committed sample summary was written by a 4B-parameter local model and checked against the findings table. It omitted the largest finding (237 records with transactions dated before account opening), made a "nearly half of your dataset" completeness claim the table does not support, and suggested imputing missing fields, which is inappropriate for KYC and compliance data. Output also varies between runs. The summary is therefore treated as a draft for a human reviewer, not a source of truth.
 
 ## Limitations
 - Severity thresholds are heuristics, not regulatory standards.
@@ -72,3 +72,6 @@ Controls and checks that passed: NPA flag matches the 90+ days-past-due rule exa
 - Move severity thresholds into a config file that a compliance team can tune per data domain.
 - Add data-lineage and ownership fields so each finding is routed to an accountable data owner.
 - Schedule the checks and track findings over time, to show whether data quality is improving.
+
+## License
+Code: MIT (see LICENSE). Dataset: CC0 (public domain), by Innovate Hub Official.

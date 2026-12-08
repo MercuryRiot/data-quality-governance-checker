@@ -164,9 +164,9 @@ def llm_summary(findings, model):
               "manager in under 150 words: top risks, why they matter, and 3 recommended actions.\n\n"
               + "\n".join(f"[{s}] {cat} | {col}: {msg}" for s, cat, col, msg in findings))
     req = urllib.request.Request("http://localhost:11434/api/generate",
-                                json.dumps({"model": model, "prompt": prompt, "stream": False,
-                                            "think": False}).encode(),
-                                {"Content-Type": "application/json"})
+                                 json.dumps({"model": model, "prompt": prompt, "stream": False,
+                                             "think": False}).encode(),
+                                 {"Content-Type": "application/json"})
     try:
         return json.load(urllib.request.urlopen(req, timeout=300))["response"].strip()
     except Exception as e:
@@ -193,7 +193,7 @@ def main():
              "| Severity | Dimension | Column | Finding |", "|---|---|---|---|"]
     lines += [f"| {s} | {c} | {col} | {m} |" for s, c, col, m in findings]
     if passed:
-        lines += ["", "## Controls tested with no exceptions", ""] + [f"- {p}" for p in passed]
+        lines += ["", "## Controls tested with no exceptions", ""] + [f"- {p}: 0 exceptions" for p in passed]
     if not a.no_llm:
         lines += ["", "## Plain-English Summary", "", llm_summary(findings, a.model)]
     open("report.md", "w", encoding="utf-8").write("\n".join(lines))
